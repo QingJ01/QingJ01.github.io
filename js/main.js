@@ -27,6 +27,37 @@
 
   const menu = document.querySelector('.navbar');
   const burger = document.querySelector('.burger');
+  const compactLayout = matchMedia('(max-width:760px)');
+  const aboutSection = document.getElementById('about');
+  const timelineSection = document.getElementById('timeline');
+  const projectsSection = document.getElementById('projects');
+  const contactSection = document.getElementById('contact');
+  const interestsCard = aboutSection.querySelector('.interests-card');
+  const signalCard = aboutSection.querySelector('.signal-card');
+  const projectsNav = menu.querySelector('a[href="#projects"]');
+  const timelineNav = menu.querySelector('a[href="#timeline"]');
+  const blogNav = menu.querySelector('a[href^="https://blog."]');
+  function applyCompactLayout() {
+    // Move real nodes so the visual, reading and tab orders stay aligned.
+    const focused = document.activeElement;
+    const placeBefore = (position, node) => {
+      if (position.previousElementSibling !== node) position.before(node);
+    };
+    if (compactLayout.matches) {
+      placeBefore(timelineSection, projectsSection);
+      placeBefore(timelineNav, projectsNav);
+      placeBefore(interestsCard, signalCard);
+    } else {
+      placeBefore(contactSection, projectsSection);
+      placeBefore(blogNav, projectsNav);
+      if (interestsCard.nextElementSibling !== signalCard) interestsCard.after(signalCard);
+    }
+    if (focused && focused !== document.activeElement && focused.getClientRects().length) {
+      focused.focus({ preventScroll: true });
+    }
+  }
+  applyCompactLayout();
+  compactLayout.addEventListener('change', applyCompactLayout);
   function setMenu(open, returnFocus = false) {
     menu.classList.toggle('active', open);
     burger.classList.toggle('active', open);

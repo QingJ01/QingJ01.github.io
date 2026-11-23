@@ -1,0 +1,87 @@
+/* Desktop keeps the original navigation, content order, cards and styling. */
+.mobile-project-list { display: none; }
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 74px; }
+  .container, .header-container { width: calc(100% - 36px); }
+  .header-container { min-height: 60px; }
+  .header .brand-wordmark { width: 99px; }
+  .header .nav-right { gap: 6px; }
+  .header .theme-btn { min-height: 44px; padding: 0 9px; gap: 7px; font-size: 11px; }
+  .header .theme-indicator { width: 13px; height: 13px; }
+  .header .burger { margin-right: -9px; }
+  .js-enhanced .navbar { top: 60px; padding: 8px 15px; gap: clamp(12px, 5vw, 36px); }
+  .navbar .nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 2px; }
+  .navbar .nav-link span { display: none; }
+
+  .hero {
+    --portrait-size: clamp(79px, 24vw, 145px);
+    display: block;
+    padding: 29px 0 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-eyebrow { margin-bottom: 16px; font-size: 9px; letter-spacing: .07em; gap: 8px; }
+  .hero-eyebrow .status-dot { height: 6px; width: 6px; }
+  .hero-title { margin-bottom: 12px; }
+  .hero-greeting { font-size: 17px; letter-spacing: .04em; margin-bottom: 4px; }
+  .dot-title { font-size: clamp(55px, 15vw, 90px); margin-left: -3px; }
+  .hero-subtitle { font-size: clamp(12px, 3.5vw, 16px); line-height: 1.6; gap: 7px; }
+  .hero-tagline { font-size: 14px; line-height: 1.65; margin-top: 15px; }
+  .hero-tagline br { display: none; }
+  .hero-actions { gap: 15px; margin-top: 16px; }
+  .hero-actions .button { min-height: 44px; padding: 9px 13px; gap: 16px; font-size: 12px; }
+  .hero-actions .text-link { min-height: 44px; gap: 6px; font-size: 12px; }
+  .hero-social, .hero-bottom, .hero-visual .visual-meta, .hero-visual .visual-footer { display: none; }
+  .hero-visual {
+    position: absolute; top: 53px; right: 0; width: var(--portrait-size);
+    padding: 4px; border: 1px solid var(--line); border-radius: 4px;
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--line) .6px, transparent .7px);
+    background-size: 7px 7px;
+  }
+
+  .section-block { padding-block: 42px; }
+  .section-heading { margin-bottom: 18px; gap: 8px; }
+  .section-heading .eyebrow { margin-bottom: 6px; }
+  .section-title { font-size: 29px; }
+  .projects { padding-top: 23px; padding-bottom: 33px; }
+  .projects .section-heading { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 9px; }
+  .projects .section-heading .text-link { font-size: 11px; gap: 4px; flex: none; white-space: nowrap; min-height: 44px; margin-bottom: -7px; }
+  .projects .project-list { display: none; }
+  .mobile-project-list {
+    display: grid; padding: 0; margin: 0; list-style: none;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 5px;
+  }
+  .mobile-project-list li+li { border-top: 1px solid var(--line); }
+  .mobile-project {
+    display: grid; grid-template-columns: 41px minmax(0, 1fr) auto;
+    align-items: center; gap: 11px; min-height: 72px; padding: 9px 12px;
+  }
+  a.mobile-project:active, a.mobile-project:focus-visible { color: var(--accent); }
+  .mobile-project-mark {
+    display: grid; place-items: center; width: 41px; height: 41px; border-radius: 4px;
+    border: 1px solid var(--line); background: var(--soft);
+    color: var(--fg); font: 800 26px/1 Doto, monospace; letter-spacing: -.1em;
+  }
+  .mark-pebble { color: var(--accent); }
+  .mark-rememly { color: #28568f; }
+  [data-theme="dark"] .mark-rememly { color: #8fb9f1; }
+  .mark-zhigeng { color: #805522; }
+  [data-theme="dark"] .mark-zhigeng { color: #ebbb80; }
+  .mobile-project-copy { display: grid; gap: 3px; min-width: 0; }
+  .mobile-project-copy strong { font-size: 16px; font-weight: 750; line-height: 1.3; }
+  .mobile-project-copy strong small { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .mobile-project-copy > span { color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .mobile-project-arrow { color: var(--accent); font-size: 17px; margin: 0 3px 0 0; }
+  .mobile-project-status { color: var(--muted); font-size: 10px; white-space: nowrap; }
+  /* Remove the previous visual reorder of cards with keyboard-reachable links. */
+  .bento-grid > .bento-card { order: 0; }
+}
+@media (max-width: 365px) {
+  .hero { --portrait-size: 77px; }
+  .hero-eyebrow { letter-spacing: 0; }
+  .dot-title { font-size: 54px; }
+  .hero-actions { gap: 11px; }
+  .projects .section-title { font-size: 25px; }
+  .projects .section-heading .text-link { font-size: 10px; }
+}
